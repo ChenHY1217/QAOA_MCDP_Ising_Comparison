@@ -1,0 +1,2 @@
+# Share the lock generated from the QAOA_MCDP Conda environment.
+-r RQAOA/requirements-lock.txt
