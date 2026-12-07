@@ -23,6 +23,7 @@ class SweepTests(unittest.TestCase):
         grid["instances"] = [str(sweep.HERE / grid["instances"][0])]
         grid["settings"] = [{"batch": 1, "shots": 256}]
         grid["modes"] = ["analytic", "aer"]
+        grid["hardware_qubit_sizes"] = [10]
         self.config.write_text(json.dumps(grid))
 
     def invoke(self, *extra):
@@ -53,10 +54,29 @@ class SweepTests(unittest.TestCase):
     def test_default_grid(self):
         plan = sweep.make_plan(sweep.HERE / "experiment_grid.json")
         self.assertEqual(len(plan), 108)
-        self.assertEqual(sum(not p["skip_reason"] for p in plan), 96)
+        self.assertEqual(sum(not p["skip_reason"] for p in plan), 72)
         self.assertEqual(sorted({p["n"] for p in plan}), [10, 12, 16, 20, 30, 40])
-        self.assertEqual(sum(p["mode"] == "hardware" for p in plan), 36)
-        self.assertTrue(all(p["mode"] == "aer" and p["n"] > 20 for p in plan if p["skip_reason"]))
+        runnable = [p for p in plan if not p["skip_reason"]]
+        self.assertEqual(sum(p["mode"] == "analytic" for p in runnable), 36)
+        self.assertEqual(sum(p["mode"] == "aer" for p in runnable), 24)
+        self.assertEqual(sum(p["mode"] == "hardware" for p in runnable), 12)
+        self.assertEqual({p["n"] for p in runnable if p["mode"] == "hardware"}, {30, 40})
+        self.assertTrue(all((p["mode"] == "aer" and p["n"] > 20)
+                            or (p["mode"] == "hardware" and p["n"] not in (30, 40))
+                            for p in plan if p["skip_reason"]))
+
+    def test_hardware_only_submits_selected_sizes(self):
+        grid = json.loads(self.config.read_text())
+        grid["instances"] += [str(sweep.HERE / "data/5x6_crop_seed1.txt"),
+                              str(sweep.HERE / "data/5x8_crop_seed1.txt")]
+        grid["hardware_qubit_sizes"] = [30, 40]
+        self.config.write_text(json.dumps(grid))
+        with patch.object(sweep.subprocess, "run", side_effect=self.solver_success) as child:
+            self.assertEqual(self.invoke("--modes", "hardware"), 0)
+            self.assertEqual(child.call_count, 2)
+        rows = self.manifest()["runs"]
+        self.assertEqual([r["status"] for r in rows], ["skipped", "complete", "complete"])
+        self.assertEqual([r["spec"]["n"] for r in rows if r["status"] == "complete"], [30, 40])
 
     def test_dry_run_has_no_side_effects(self):
         with (patch.object(sweep, "preflight") as preflight,

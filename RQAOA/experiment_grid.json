@@ -19,5 +19,6 @@
   "cutoff": 6,
   "budget": 80,
   "seed": 42,
-  "aer_max_qubits": 20
+  "aer_max_qubits": 20,
+  "hardware_qubit_sizes": [30, 40]
 }

@@ -16,10 +16,12 @@ The default grid in `experiment_grid.json` is:
 | Optimizer budget | 80 |
 | Seed | 42 |
 | Aer maximum | 20 qubits |
+| Hardware sizes | 30, 40 qubits only |
 
 Each size has six batch/shot settings. The 108 planned entries include 12
-explicit skips for Aer at 30 and 40 qubits, so **96 experiments execute**:
-36 analytic, 24 Aer, and 36 hardware. Hardware runs use the QPU in every
+explicit skips for Aer at 30 and 40 qubits and 24 skips for hardware at
+10, 12, 16, and 20 qubits, so **72 experiments execute**:
+36 analytic, 24 Aer, and 12 hardware. Hardware runs use the QPU in every
 recursive round. Analytic runs do not use shots; repeating their three shot
 settings gives duplicate deterministic algorithm configurations, not independent
 quality trials. Modes run in the grid's order for each instance, and settings
@@ -58,7 +60,9 @@ inside an allocated compute job using your site's account, partition, and time
 limits. `nohup` does not extend a scheduler allocation or override site policies.
 
 To run only local modes, use `--modes analytic aer`; for a hardware-only sweep,
-use `--modes hardware` and a separate output directory. Edit a copy of
+use `--modes hardware` and a separate output directory; the hardware size filter
+still applies. `hardware_qubit_sizes` selects allowed hardware sizes in the grid.
+Edit a copy of
 `experiment_grid.json` to customize the grid and pass `--config path/to/grid.json`.
 Instance paths are relative to the configuration file's directory, or absolute.
 The Bash launcher works from any directory; relative CLI output paths are
@@ -131,17 +135,18 @@ no driver is using that directory, remove the empty lock with
 
 ## Estimated duration
 
-Budget approximately **340 hardware jobs and 0.61 million shots** for the default
-grid. Batch-1 runs need up to 4, 6, 10, 14, 24, and 34 rounds for the six sizes;
-saved batch-5 analytic runs used 1, 2, 3, 3, 5, and 7 rounds. Applying those round
-counts to all three shot settings gives 339 hardware jobs and 607,488 shots.
+Budget approximately **210 hardware jobs and 0.38 million shots** for the default
+grid, with hardware restricted to 30 and 40 qubits. Batch-1 runs need up to
+24 and 34 rounds for those sizes; saved batch-5 analytic runs used 5 and 7 rounds.
+Applying those round counts to all three shot settings gives 210 hardware jobs
+and 376,320 shots.
 Hardware measurements can select different contractions, so this is an estimate.
 
 | Assumed average submission-to-result time per job | Approximate hardware total |
 | ---: | ---: |
-| 1 minute | 5.7 hours |
-| 5 minutes | 28.3 hours |
-| 15 minutes | 85 hours / 3.5 days |
+| 1 minute | 3.5 hours |
+| 5 minutes | 17.5 hours |
+| 15 minutes | 52.5 hours / 2.2 days |
 
 Add local compilation, classical optimization, interpreter startup, and the Aer
 runs to those totals. Existing batch-5 analytic solves took about 0.09–0.24 seconds
