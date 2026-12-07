@@ -114,7 +114,7 @@ def exact(J):
     return solution, best
 
 # Run a single round of QAOA and return the correlations of the measured bitstrings.
-def sample(J, beta, gamma, shots, mode, seed, backend=None):
+def sample(J, beta, gamma, shots, mode, seed, backend=None, job_log_path=None):
 
     i, j = np.where(np.triu(J != 0, 1))
     n = len(J)
@@ -150,6 +150,19 @@ def sample(J, beta, gamma, shots, mode, seed, backend=None):
     compile_s = time.perf_counter() - t
     t = time.perf_counter()
     job = sampler.run([isa], shots=shots)
+    if mode == "hardware":
+        # Persist the ID before waiting, so an interrupted driver can find the job.
+        print("Submitted hardware job:", job.job_id(), flush=True)
+        if job_log_path is not None:
+            with Path(job_log_path).open("a", encoding="utf-8") as job_log:
+                job_log.write(json.dumps({
+                    "job_id": job.job_id(), "backend": backend.name,
+                    "submitted_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "n": n, "shots": shots, "seed": seed,
+                    "beta": beta, "gamma": gamma,
+                }) + "\n")
+                job_log.flush()
+                os.fsync(job_log.fileno())
     result = job.result()
     elapsed = time.perf_counter() - t
     counts = result[0].data.meas.get_counts()
@@ -216,7 +229,8 @@ def run(args):
             info = {}
         else:
             i, j, c, info = sample(
-                J, beta, gamma, args.shots, mode, args.seed + len(history), backend
+                J, beta, gamma, args.shots, mode, args.seed + len(history), backend,
+                job_log_path=out.with_suffix(".jobs.jsonl"),
             )
         # Select disjoint pairs in current labels; transform sequentially.
         used = set()

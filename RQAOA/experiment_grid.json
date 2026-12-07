@@ -1,0 +1,23 @@
+{
+  "instances": [
+    "data/2x5_crop_seed1.txt",
+    "data/3x4_crop_seed1.txt",
+    "data/4x4_crop_seed1.txt",
+    "data/4x5_crop_seed1.txt",
+    "data/5x6_crop_seed1.txt",
+    "data/5x8_crop_seed1.txt"
+  ],
+  "modes": ["analytic", "aer", "hardware"],
+  "settings": [
+    {"batch": 1, "shots": 256},
+    {"batch": 1, "shots": 1024},
+    {"batch": 1, "shots": 4096},
+    {"batch": 5, "shots": 256},
+    {"batch": 5, "shots": 1024},
+    {"batch": 5, "shots": 4096}
+  ],
+  "cutoff": 6,
+  "budget": 80,
+  "seed": 42,
+  "aer_max_qubits": 20
+}

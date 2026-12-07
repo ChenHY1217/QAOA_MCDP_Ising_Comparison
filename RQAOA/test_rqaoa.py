@@ -51,6 +51,5 @@ def test_contraction():
 
 def test_data():
     J = load("data/10x10_uniform_seed1.txt")
-
     assert J.shape == (100, 100)
     assert np.count_nonzero(J) == 360
