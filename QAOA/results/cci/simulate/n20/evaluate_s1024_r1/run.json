@@ -1,0 +1,111 @@
+{
+  "status": "complete",
+  "started_utc": "2026-12-09T19:44:05.969273+00:00",
+  "configuration": {
+    "instance": "/gpfs/u/scratch/QCOG/QCOGwjsh/QAOA_project/dataset/data/4x5_crop_seed1.txt",
+    "rows": 2,
+    "cols": 5,
+    "p": 1,
+    "shots": 1024,
+    "maxiter": 20,
+    "seed": 42,
+    "sampler_seed": 1123,
+    "backend": "ibm_rensselaer",
+    "crn": null,
+    "account": null,
+    "job_tag": "qaoa-ising-capstone-2026",
+    "output_dir": "/gpfs/u/scratch/QCOG/QCOGwjsh/QAOA_project/QAOA/results/cci/simulate/n20/evaluate_s1024_r1",
+    "simulate": true,
+    "test": true,
+    "parameters_file": "/gpfs/u/scratch/QCOG/QCOGwjsh/QAOA_project/QAOA/results/cci/simulate/n20/train_s1024/parameters.json",
+    "invocation": [
+      "--instance",
+      "/gpfs/u/scratch/QCOG/QCOGwjsh/QAOA_project/dataset/data/4x5_crop_seed1.txt",
+      "--p",
+      "1",
+      "--shots",
+      "1024",
+      "--maxiter",
+      "20",
+      "--seed",
+      "42",
+      "--sampler-seed",
+      "1123",
+      "--output-dir",
+      "/gpfs/u/scratch/QCOG/QCOGwjsh/QAOA_project/QAOA/results/cci/simulate/n20/evaluate_s1024_r1",
+      "--simulate",
+      "--evaluate-only",
+      "--parameters-file",
+      "/gpfs/u/scratch/QCOG/QCOGwjsh/QAOA_project/QAOA/results/cci/simulate/n20/train_s1024/parameters.json"
+    ],
+    "parameter_file_sha256": "86b19bfffd907f9fdd381dca376b6e9240db25757ea0084cc234ad90c52fe980"
+  },
+  "n": 20,
+  "participating_problem_qubits": 20,
+  "num_edges": 31,
+  "instance_sha256": "b042e6e356fc5906593b0b641a50dfa0a9013d798d0ef06947beabc82e098cec",
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:50:46) [GCC 12.3.0]",
+  "platform": "Linux-4.18.0-193.60.2.el8_2.ppc64le-ppc64le-with-glibc2.28",
+  "backend": "StatevectorSampler",
+  "software_versions": {
+    "qiskit": "2.5.2",
+    "qiskit-ibm-runtime": "0.49.0",
+    "numpy": "2.5.3",
+    "scipy": "1.18.0",
+    "matplotlib": null,
+    "psutil": "7.2.2"
+  },
+  "resource_notes": [
+    "CPU time is local process CPU time, including local simulation when used.",
+    "Queue/service wait is created-to-running latency, not pure queue time.",
+    "QPU usage is IBM-reported lock time, not the sum of circuit gate durations.",
+    "Unavailable remote timing fields are null; the local simulator does not use a GPU."
+  ],
+  "construction_wall_seconds": 0.001589551568031311,
+  "logical_circuit": {
+    "width_including_idle_physical_qubits": 20,
+    "depth": 16,
+    "gate_counts": {
+      "rzz": 31,
+      "h": 20,
+      "rx": 20,
+      "measure": 20,
+      "barrier": 1
+    },
+    "two_qubit_gate_count": 31
+  },
+  "transpilation_wall_seconds": 0.0,
+  "transpilation": "Not applied: ideal logical circuit simulated directly",
+  "executed_circuit": {
+    "width_including_idle_physical_qubits": 20,
+    "depth": 16,
+    "gate_counts": {
+      "rzz": 31,
+      "h": 20,
+      "rx": 20,
+      "measure": 20,
+      "barrier": 1
+    },
+    "two_qubit_gate_count": 31
+  },
+  "submitted_jobs": [
+    "28148f93-fb8c-48b9-a321-728015968c78"
+  ],
+  "sampler_jobs_submitted": 1,
+  "hardware_jobs_submitted": 0,
+  "optimizer": null,
+  "sampler_jobs": 1,
+  "hardware_jobs": 0,
+  "total_shots": 1024,
+  "best_energy": -10.181259317671042,
+  "best_bitstring": "11000001000100011011",
+  "resources": {
+    "wall_seconds": 16.97260009497404,
+    "process_cpu_seconds": 146.43309975,
+    "peak_sampled_rss_bytes": 5512560640,
+    "memory_method": "maximum process RSS sampled every 20 ms; brief peaks may be missed",
+    "gpu_used": false,
+    "gpu_seconds": null
+  },
+  "finished_utc": "2026-12-09T19:44:22.975229+00:00"
+}
