@@ -1,0 +1,21 @@
+{
+  "dataset": "C:\\Users\\whb20\\github project\\QAOA_MCPG\\QAOA_MCDP_Ising_Comparison\\dataset\\data\\5x6_crop_seed1.txt",
+  "config_file": "C:\\Users\\whb20\\github project\\QAOA_MCPG\\QAOA_MCDP_Ising_Comparison\\MCPG\\ising_small_ls.yaml",
+  "config": {
+    "problem_type": "ising",
+    "lr_init": 0.25,
+    "regular_init": 0,
+    "sample_epoch_num": 1,
+    "max_epoch_num": 100,
+    "reset_epoch_num": 80,
+    "total_mcmc_num": 5,
+    "repeat_times": 4,
+    "num_ls": 1
+  },
+  "nvar": 30,
+  "device": "cpu",
+  "data_loading_time": 0.005868799999916519,
+  "solver_wall_time": 0.40995900000052643,
+  "best_energy": -20.677139282226562,
+  "epochs_recorded": 100
+}

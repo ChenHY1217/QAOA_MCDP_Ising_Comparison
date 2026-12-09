@@ -75,43 +75,42 @@ def mcpg_sampling_ising(data,
     graph_probs += temp
     graph_probs = graph_probs % 2
 
-    graph_probs = (graph_probs - 0.5) * 2 + 0.5
+    if num_ls > 0:
+        graph_probs = (graph_probs - 0.5) * 2 + 0.5
 
-    # local search
-    temp = torch.zeros(4, graph_probs.size(dim=1)).to(device)
-    expected_cut = torch.zeros(graph_probs.size(dim=1))
-    cnt = 0
-    while True:
-        cnt += 1
-        for i in range(num_edges):
-            index = data.sorted_degree_edges[i]
-            node_r = nlr_graph[index]
-            node_c = nlc_graph[index]
-            edges_r = data.n0_edges[index]
-            edges_c = data.n1_edges[index]
-            add_0 = data.add[0][index]
-            add_1 = data.add[1][index]
-            add_2 = data.add[2][index]
+        # local search
+        temp = torch.zeros(4, graph_probs.size(dim=1)).to(device)
+        expected_cut = torch.zeros(graph_probs.size(dim=1))
+        cnt = 0
+        while cnt < num_ls:
+            cnt += 1
+            for i in range(num_edges):
+                index = data.sorted_degree_edges[i]
+                node_r = nlr_graph[index]
+                node_c = nlc_graph[index]
+                edges_r = data.n0_edges[index]
+                edges_c = data.n1_edges[index]
+                add_0 = data.add[0][index]
+                add_1 = data.add[1][index]
+                add_2 = data.add[2][index]
 
-            temp_r_v = torch.mm(edges_r, graph_probs[data.n0[index]])
-            temp_c_v = torch.mm(edges_c, graph_probs[data.n1[index]])
+                temp_r_v = torch.mm(edges_r, graph_probs[data.n0[index]])
+                temp_c_v = torch.mm(edges_c, graph_probs[data.n1[index]])
 
-            temp[1] = temp_r_v + torch.rand(graph_probs.size(dim=1), device=device) * 0.1 + add_0
-            temp[2] = temp_c_v + torch.rand(graph_probs.size(dim=1), device=device) * 0.1 + add_1
-            temp[0] = temp[1] + temp[2] + torch.rand(graph_probs.size(dim=1),
-                                                     device=torch.device(device)) * 0.1 - add_2
+                temp[1] = temp_r_v + torch.rand(graph_probs.size(dim=1), device=device) * 0.1 + add_0
+                temp[2] = temp_c_v + torch.rand(graph_probs.size(dim=1), device=device) * 0.1 + add_1
+                temp[0] = temp[1] + temp[2] + torch.rand(graph_probs.size(dim=1),
+                                                         device=torch.device(device)) * 0.1 - add_2
 
-            max_index = torch.argmax(temp, dim=0)
-            graph_probs[node_r] = torch.floor(max_index / 2)
-            graph_probs[node_c] = max_index % 2
+                max_index = torch.argmax(temp, dim=0)
+                graph_probs[node_r] = torch.floor(max_index / 2)
+                graph_probs[node_c] = max_index % 2
 
-        if cnt >= num_ls:
-            break
 
     # Convert Spins back to Ising model convention of -1 or +1
     spins = 2 * graph_probs - 1  # [nvar, chains]
 
-    # Compute raw energy per chain: E(s) = - sum J_ij s_i s_j
+    # Compute raw energy per chain: E(s) = sum J_ij s_i s_j
     energy_vec = (edge_weight * (spins[nlr_graph] * spins[nlc_graph])).sum(dim=0)  # [chains]
 
     # full‐chain advantage for policy gradient
