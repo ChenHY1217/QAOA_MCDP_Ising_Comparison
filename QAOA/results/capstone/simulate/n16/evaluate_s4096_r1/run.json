@@ -1,0 +1,111 @@
+{
+  "status": "complete",
+  "started_utc": "2026-12-09T17:55:48.703061+00:00",
+  "configuration": {
+    "instance": "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\dataset\\data\\4x4_crop_seed1.txt",
+    "rows": 2,
+    "cols": 5,
+    "p": 1,
+    "shots": 4096,
+    "maxiter": 20,
+    "seed": 42,
+    "sampler_seed": 1124,
+    "backend": "ibm_rensselaer",
+    "crn": null,
+    "account": null,
+    "job_tag": "qaoa-ising-capstone-2026",
+    "output_dir": "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\QAOA\\results\\capstone\\simulate\\n16\\evaluate_s4096_r1",
+    "simulate": true,
+    "test": true,
+    "parameters_file": "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\QAOA\\results\\capstone\\simulate\\n16\\train_s1024\\parameters.json",
+    "invocation": [
+      "--instance",
+      "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\dataset\\data\\4x4_crop_seed1.txt",
+      "--p",
+      "1",
+      "--shots",
+      "4096",
+      "--maxiter",
+      "20",
+      "--seed",
+      "42",
+      "--sampler-seed",
+      "1124",
+      "--output-dir",
+      "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\QAOA\\results\\capstone\\simulate\\n16\\evaluate_s4096_r1",
+      "--simulate",
+      "--evaluate-only",
+      "--parameters-file",
+      "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\QAOA\\results\\capstone\\simulate\\n16\\train_s1024\\parameters.json"
+    ],
+    "parameter_file_sha256": "1d13edbede6d53d977bbb752b3dd31c48838f001dc65294abf3d53fa2d32eefa"
+  },
+  "n": 16,
+  "participating_problem_qubits": 16,
+  "num_edges": 24,
+  "instance_sha256": "5adda90fb0043228d2c565e2ed77b298979b370e85ae6362ccf6fd9a60dc296d",
+  "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "backend": "StatevectorSampler",
+  "software_versions": {
+    "qiskit": "2.6.3",
+    "qiskit-ibm-runtime": "0.52.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "resource_notes": [
+    "CPU time is local process CPU time, including local simulation when used.",
+    "Queue/service wait is created-to-running latency, not pure queue time.",
+    "QPU usage is IBM-reported lock time, not the sum of circuit gate durations.",
+    "Unavailable remote timing fields are null; the local simulator does not use a GPU."
+  ],
+  "construction_wall_seconds": 0.0010564000003796536,
+  "logical_circuit": {
+    "width_including_idle_physical_qubits": 16,
+    "depth": 15,
+    "gate_counts": {
+      "rzz": 24,
+      "h": 16,
+      "rx": 16,
+      "measure": 16,
+      "barrier": 1
+    },
+    "two_qubit_gate_count": 24
+  },
+  "transpilation_wall_seconds": 0.0,
+  "transpilation": "Not applied: ideal logical circuit simulated directly",
+  "executed_circuit": {
+    "width_including_idle_physical_qubits": 16,
+    "depth": 15,
+    "gate_counts": {
+      "rzz": 24,
+      "h": 16,
+      "rx": 16,
+      "measure": 16,
+      "barrier": 1
+    },
+    "two_qubit_gate_count": 24
+  },
+  "submitted_jobs": [
+    "05ba6760-8418-4d98-aead-80703bc0aa98"
+  ],
+  "sampler_jobs_submitted": 1,
+  "hardware_jobs_submitted": 0,
+  "optimizer": null,
+  "sampler_jobs": 1,
+  "hardware_jobs": 0,
+  "total_shots": 4096,
+  "best_energy": -10.305497385270497,
+  "best_bitstring": "1001001111001011",
+  "resources": {
+    "wall_seconds": 4.862556400000358,
+    "process_cpu_seconds": 0.78125,
+    "peak_sampled_rss_bytes": 390406144,
+    "memory_method": "maximum process RSS sampled every 20 ms; brief peaks may be missed",
+    "gpu_used": false,
+    "gpu_seconds": null
+  },
+  "finished_utc": "2026-12-09T17:55:53.722458+00:00"
+}

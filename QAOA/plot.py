@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-def save_results(history, output_dir="results"):
+def save_results(history, output_dir="results", plots=True):
 
     output_dir = Path(output_dir)
 
@@ -32,6 +32,9 @@ def save_results(history, output_dir="results"):
 
         writer.writeheader()
         writer.writerows(history)
+
+    if not plots:
+        return
 
     iterations = [
         row["iteration"] for row in history

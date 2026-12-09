@@ -1,0 +1,121 @@
+{
+  "status": "failed",
+  "started_utc": "2026-12-09T17:55:54.280932+00:00",
+  "configuration": {
+    "instance": "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\dataset\\data\\4x5_crop_seed1.txt",
+    "rows": 2,
+    "cols": 5,
+    "p": 1,
+    "shots": 1024,
+    "maxiter": 20,
+    "seed": 42,
+    "sampler_seed": 123,
+    "backend": "ibm_rensselaer",
+    "crn": null,
+    "account": null,
+    "job_tag": "qaoa-ising-capstone-2026",
+    "output_dir": "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\QAOA\\results\\capstone\\simulate\\n20\\train_s1024",
+    "simulate": true,
+    "test": false,
+    "parameters_file": null,
+    "invocation": [
+      "--instance",
+      "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\dataset\\data\\4x5_crop_seed1.txt",
+      "--p",
+      "1",
+      "--shots",
+      "1024",
+      "--maxiter",
+      "20",
+      "--seed",
+      "42",
+      "--sampler-seed",
+      "123",
+      "--output-dir",
+      "C:\\Users\\Haoyu\\OneDrive\\Documents\\GitHub\\QAOA_MCPG_Ising_Comparison\\QAOA\\results\\capstone\\simulate\\n20\\train_s1024",
+      "--simulate"
+    ],
+    "parameter_file_sha256": null
+  },
+  "n": 20,
+  "participating_problem_qubits": 20,
+  "num_edges": 31,
+  "instance_sha256": "b042e6e356fc5906593b0b641a50dfa0a9013d798d0ef06947beabc82e098cec",
+  "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "backend": "StatevectorSampler",
+  "software_versions": {
+    "qiskit": "2.6.3",
+    "qiskit-ibm-runtime": "0.52.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "resource_notes": [
+    "CPU time is local process CPU time, including local simulation when used.",
+    "Queue/service wait is created-to-running latency, not pure queue time.",
+    "QPU usage is IBM-reported lock time, not the sum of circuit gate durations.",
+    "Unavailable remote timing fields are null; the local simulator does not use a GPU."
+  ],
+  "construction_wall_seconds": 0.001534900000478956,
+  "logical_circuit": {
+    "width_including_idle_physical_qubits": 20,
+    "depth": 16,
+    "gate_counts": {
+      "rzz": 31,
+      "h": 20,
+      "rx": 20,
+      "measure": 20,
+      "barrier": 1
+    },
+    "two_qubit_gate_count": 31
+  },
+  "transpilation_wall_seconds": 0.0,
+  "transpilation": "Not applied: ideal logical circuit simulated directly",
+  "executed_circuit": {
+    "width_including_idle_physical_qubits": 20,
+    "depth": 16,
+    "gate_counts": {
+      "rzz": 31,
+      "h": 20,
+      "rx": 20,
+      "measure": 20,
+      "barrier": 1
+    },
+    "two_qubit_gate_count": 31
+  },
+  "submitted_jobs": [
+    "7e9dbd91-4d6a-4e34-9eee-bee3c6b5d164",
+    "8350fbed-fbf3-493c-8e62-4ebc3fbff8c4",
+    "39ec870c-77b5-45f1-b1d7-e66fee4e7756",
+    "99e77064-3572-49ce-a8e6-a6c52962e60a",
+    "f99a7111-d7f0-4f1f-b712-7444b9834910",
+    "64b76548-0dcb-4a86-aee4-4b7609bd8448",
+    "cb905608-20c1-4057-8415-7b5d05ef8358",
+    "c51be3ea-ae17-4ff4-8376-8e971cab446b",
+    "0b9038eb-7ce9-49f0-9c42-68dbb1f35cf4",
+    "ca034328-538a-4478-ba69-73979ada0dfb",
+    "f27908d8-a3c7-4934-a648-27a0362504fa",
+    "4c0bdbdc-c6fb-4947-a185-74f781faf8ee",
+    "c4bd7f90-17ef-429d-8dda-10d17dea627e",
+    "9b3c933d-234a-4d94-93c7-4eeaed79156a",
+    "26040942-5de0-4b2b-adf7-122c372cc798",
+    "368f6acc-95bf-4d92-ac56-4bdb52ba002f",
+    "68fbee92-5065-4537-8d08-a6bcf77a2d16",
+    "f3912349-e6f8-4e1f-b128-8d452f8d098f",
+    "3f7a6e2c-4a52-4189-8a7f-df95d3a4b7df"
+  ],
+  "sampler_jobs_submitted": 19,
+  "hardware_jobs_submitted": 0,
+  "error": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\Haoyu\\\\OneDrive\\\\Documents\\\\GitHub\\\\QAOA_MCPG_Ising_Comparison\\\\QAOA\\\\results\\\\capstone\\\\simulate\\\\n20\\\\train_s1024\\\\jobs\\\\0020.json.tmp' -> 'C:\\\\Users\\\\Haoyu\\\\OneDrive\\\\Documents\\\\GitHub\\\\QAOA_MCPG_Ising_Comparison\\\\QAOA\\\\results\\\\capstone\\\\simulate\\\\n20\\\\train_s1024\\\\jobs\\\\0020.json'",
+  "resources": {
+    "wall_seconds": 366.7738079999999,
+    "process_cpu_seconds": 121.15625,
+    "peak_sampled_rss_bytes": 5411618816,
+    "memory_method": "maximum process RSS sampled every 20 ms; brief peaks may be missed",
+    "gpu_used": false,
+    "gpu_seconds": null
+  },
+  "finished_utc": "2026-12-09T18:02:01.197715+00:00"
+}

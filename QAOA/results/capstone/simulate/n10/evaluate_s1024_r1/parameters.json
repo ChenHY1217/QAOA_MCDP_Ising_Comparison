@@ -1,0 +1,12 @@
+{
+  "n": 10,
+  "p": 1,
+  "instance_sha256": "e0e70dabb7833a25d66b7ee7fc117cc3c09b6cdf920cace9022d9f80e5cea953",
+  "gamma": [
+    2.4685881978625166
+  ],
+  "beta": [
+    1.3451819916314054
+  ],
+  "source": "fixed_evaluation"
+}

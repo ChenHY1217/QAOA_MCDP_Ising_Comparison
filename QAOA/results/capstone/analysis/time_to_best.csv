@@ -1,0 +1,13 @@
+platform,phase,n,p,shots_per_job,best_energy,best_energy_evaluation,time_to_best_seconds,shots_to_best,best_energy_job_id,run_dir
+simulation,evaluation,10,1,1024,-6.287766271668608,1,0.04628599999978178,1024,042c1289-19d3-4938-9b4c-6d2e60df7c72,QAOA\results\capstone\simulate\n10\evaluate_s1024_r1
+simulation,evaluation,10,1,4096,-6.287766271668608,1,0.06599229999937961,4096,42b633ef-5908-454f-9b6e-012fdabbd47a,QAOA\results\capstone\simulate\n10\evaluate_s4096_r1
+simulation,training,10,1,1024,-6.287766271668608,2,0.16078059999927063,2048,9b5ed31e-f43b-4318-ac6d-db7792d6aea3,QAOA\results\capstone\simulate\n10\train_s1024
+simulation,evaluation,12,1,1024,-7.50533248211921,1,0.06714620000002469,1024,18321469-6bbb-4946-a507-04f807fb37f0,QAOA\results\capstone\simulate\n12\evaluate_s1024_r1
+simulation,evaluation,12,1,4096,-7.50533248211921,1,0.0990871000003608,4096,48a3039d-d769-4a0c-a6f9-8c8669927e33,QAOA\results\capstone\simulate\n12\evaluate_s4096_r1
+simulation,training,12,1,1024,-7.50533248211921,7,0.7198466999998345,7168,d1481905-f129-44a7-b449-f267155fc260,QAOA\results\capstone\simulate\n12\train_s1024
+simulation,evaluation,16,1,1024,-9.667640433248225,1,0.807242199999564,1024,831d788e-df6c-4ee5-96c6-bccbb365058d,QAOA\results\capstone\simulate\n16\evaluate_s1024_r1
+simulation,evaluation,16,1,4096,-10.305497385270497,1,0.8929638999998133,4096,05ba6760-8418-4d98-aead-80703bc0aa98,QAOA\results\capstone\simulate\n16\evaluate_s4096_r1
+simulation,training,16,1,1024,-9.870201644726768,12,9.29634999999962,12288,3d6db3eb-f8a8-4461-9d69-02e0e866426d,QAOA\results\capstone\simulate\n16\train_s1024
+simulation,evaluation,20,1,1024,-10.181259317671042,1,18.2643951,1024,5c9113b4-7f18-4f19-b8a2-640bae9f8ca2,QAOA\results\capstone\simulate\n20\evaluate_s1024_r1
+simulation,evaluation,20,1,4096,-11.432388968598627,1,22.479903900000863,4096,755a75fe-36f0-420d-bb77-2dd00df2b3ef,QAOA\results\capstone\simulate\n20\evaluate_s4096_r1
+simulation,training,20,1,1024,-14.03610522851666,6,109.59599270000035,6144,4e18bffa-939a-4272-8547-164d279cbb1e,QAOA\results\capstone\simulate\n20\train_s1024
