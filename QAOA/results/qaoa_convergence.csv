@@ -1,0 +1,2 @@
+iteration,expected_energy,batch_best_energy,best_so_far,best_bitstring,gamma,beta,elapsed_time,shots,job_id
+1,2.604377598393015,-3.6953707124060386,-3.6953707124060386,1100110101,[0.5],[0.3],0.01121330000000853,1024,0eab32ec-ade9-4f8d-b838-32de6d1e8340
