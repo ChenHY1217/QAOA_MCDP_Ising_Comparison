@@ -19,14 +19,20 @@ import torch
 import yaml
 import argparse
 import time
+import csv
+import json
+from pathlib import Path
 
 from dataloader import dataloader_select
 from model import simple
 from sampling import sampler_select, sample_initializer
 
 
-def mcpg_solver(nvar, config, data, verbose=False, history=None):
+def mcpg_solver(nvar, config, data, verbose=False, history=None, elapsed_history=None):
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    solver_start = time.perf_counter()
     sampler = sampler_select(config["problem_type"])
     change_times = int(nvar/10)  # transition times for metropolis sampling
 
@@ -96,6 +102,10 @@ def mcpg_solver(nvar, config, data, verbose=False, history=None):
         if history is not None:
             history.append(min(now_min_res).item())
         del (retdict)
+        if elapsed_history is not None:
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            elapsed_history.append(time.perf_counter() - solver_start)
 
     total_min = now_min_res
     best_sort = torch.argsort(now_min_res, descending=False)
@@ -111,7 +121,7 @@ if __name__ == "__main__":
     parser.add_argument("problem_instance", type=str,
                         help="input the data file for the problem instance")
 
-    parser.add_argument("--output-dir", default="results", help="Directory for convergence CSV and PNG")
+    parser.add_argument("--output-dir", default="results", help="Directory for convergence CSV and metadata")
     args = parser.parse_args()
     with open(args.config_file) as f:
         config = yaml.safe_load(f)
@@ -122,7 +132,11 @@ if __name__ == "__main__":
     data, nvar = dataloader(path)
     dataloader_t = time.perf_counter()
     history = []
-    res, solutions, _, _ = mcpg_solver(nvar, config, data, verbose=True, history=history)
+    elapsed_history = []
+    res, solutions, _, _ = mcpg_solver(
+        nvar, config, data, verbose=False, history=history,
+        elapsed_history=elapsed_history
+    )
     mcpg_t = time.perf_counter()
 
 
@@ -130,5 +144,27 @@ if __name__ == "__main__":
     print("DATA LOADING TIME: {:.4f}".format(dataloader_t - start_time))
     print("MCPG RUNNING TIME: {:.4f}".format(mcpg_t - dataloader_t))
 
-    from plot import save_convergence
-    save_convergence(history, args.output_dir)
+    output = Path(args.output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    csv_path = output / "mcpg_convergence.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["iteration", "elapsed_time", "min_f"])
+        for epoch, (elapsed, energy) in enumerate(zip(elapsed_history, history)):
+            writer.writerow([epoch, elapsed, energy])
+
+    metadata = {
+        "dataset": str(path),
+        "config_file": args.config_file,
+        "config": config,
+        "nvar": nvar,
+        "device": str(device),
+        "data_loading_time": dataloader_t - start_time,
+        "solver_wall_time": mcpg_t - dataloader_t,
+        "best_energy": res,
+        "epochs_recorded": len(history),
+    }
+    with (output / "mcpg_metadata.json").open("w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=2)
+    print(f"Convergence CSV: {csv_path}")
+    print(f"Metadata: {output / 'mcpg_metadata.json'}")

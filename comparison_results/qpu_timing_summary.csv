@@ -1,0 +1,7 @@
+dataset,qubits,best_energy,best_iteration,wall_time_to_best,queue_time_to_best,no_queue_time_to_best,qpu_charge_time_to_best,total_qpu_charge_time,source
+2x5,10,-6.287766271668608,1,26.625120632350445,1.292398,25.332722632350446,2.0,2.0,QAOA\results\cci\hardware\n10\evaluate_s1024_r1\qaoa_convergence.csv
+3x4,12,-7.50533248211921,1,18.127216901630163,0.995364,17.131852901630165,2.0,2.0,QAOA\results\cci\hardware\n12\evaluate_s1024_r1\qaoa_convergence.csv
+4x4,16,-8.359508987533317,1,16.450692605227232,1.09245,15.358242605227233,2.0,2.0,QAOA\results\cci\hardware\n16\evaluate_s1024_r1\qaoa_convergence.csv
+4x5,20,-10.105197804470976,1,15.79006166383624,1.392258,14.39780366383624,2.0,2.0,QAOA\results\cci\hardware\n20\evaluate_s1024_r1\qaoa_convergence.csv
+5x6,30,-15.00739836187517,13,261.74614395946264,13.835386000000002,247.91075795946264,26.0,40.0,QAOA\results\cci\hardware\n30\train_s1024\qaoa_convergence.csv
+5x8,40,-18.465144784660023,20,456.7253745943308,22.390525999999998,434.33484859433077,40.0,40.0,QAOA\results\cci\hardware\n40\train_s1024\qaoa_convergence.csv

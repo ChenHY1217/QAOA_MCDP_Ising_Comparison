@@ -7,3 +7,7 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+
+# Local test scratch directories
+.tmp_qaoa_tests/
+.pytest_cache/
