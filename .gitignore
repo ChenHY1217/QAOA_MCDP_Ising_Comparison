@@ -11,3 +11,5 @@ venv/
 # Local test scratch directories
 .tmp_qaoa_tests/
 .pytest_cache/
+
+/report/
